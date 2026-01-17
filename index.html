@@ -1,0 +1,156 @@
+from IPython.display import HTML
+
+html_content = '''
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 💙</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #cfe9ff, #eef7ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        width: 320px;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #3a86ff;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        font-size: 16px;
+        min-height: 70px;
+    }
+
+    button {
+        margin: 8px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 20px;
+        background: #cfe9ff;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #cfe9ff;
+    }
+
+    .heart {
+        position: absolute;
+        color: #1e90ff;
+        animation: float 5s linear infinite;
+        opacity: 0.7;
+        filter: blur(0.3px)
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) scale(0.8);
+            opacity: 0;
+        }
+        50% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-10vh) scale(1.2);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎉 HAPPIEST DAY 🎉</h1>
+    <p id="text"></p>
+
+    <button onclick="nextText()">Next 💙</button>
+    <button onclick="toggleMusic()">🎶 Music</button>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const messages = [
+        "Happy 23rd birthdayy sayangg,,, 🎂",
+        "make a wish dulu gasii? untuk pembukaan hari pertama di umur 23 ini ✨",
+        " 🌱",
+        "Terima kasih udah jadi orang baik 🤍",
+        "Enjoy your special day 🥰"
+    ];
+
+    let index = 0;
+    let charIndex = 0;
+    const textElement = document.getElementById("text");
+    const music = document.getElementById("bgMusic");
+
+    function typeEffect() {
+        if (charIndex < messages[index].length) {
+            textElement.innerHTML += messages[index].charAt(charIndex);
+            charIndex++;
+            setTimeout(typeEffect, 50);
+        }
+    }
+
+    function nextText() {
+        index = (index + 1) % messages.length;
+        charIndex = 0;
+        textElement.innerHTML = "";
+        typeEffect();
+        music.play(); // musik mulai pas interaksi
+    }
+
+    function toggleMusic() {
+        if (music.paused) {
+            music.play();
+        } else {
+            music.pause();
+        }
+    }
+
+    typeEffect();
+
+    // Floating hearts
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💙";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+</script>
+
+</body>
+</html>
+'''
+
+HTML(html_content)
